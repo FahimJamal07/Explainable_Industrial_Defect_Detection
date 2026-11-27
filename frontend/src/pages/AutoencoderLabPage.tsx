@@ -7,6 +7,12 @@ import { Select, ToggleGroup } from '../components/ui/Controls';
 import { useAppContext } from '../context/AppContext';
 import { imageArtifacts, modelResultsArtifacts, type ImageArtifact } from '../data/artifactRegistry';
 import { type ModelId } from '../types';
+import {
+  buildCategoryOptions,
+  buildDefectOptions,
+  formatCategoryLabel,
+  formatDefectLabel,
+} from '../utils/artifactFilters';
 
 export default function AutoencoderLabPage() {
   const navigate = useNavigate();
@@ -14,58 +20,46 @@ export default function AutoencoderLabPage() {
 
   const isDenoising = selectedModel === 'denoising_ae';
 
-  // State for active specimen selection
-  const [selectedSampleId, setSelectedSampleId] = useState<string>(
-    imageArtifacts[0]?.id || 'capsule_crack_0000'
+  // Category & defect filters derived dynamically from artifact metadata
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [defectFilter, setDefectFilter] = useState<string>('all');
+
+  const categoryOptions = useMemo(
+    () => buildCategoryOptions(imageArtifacts, { allLabel: 'All', includeCounts: true }),
+    []
   );
 
-  const activeSample: ImageArtifact = useMemo(() => {
+  const defectOptions = useMemo(
+    () => buildDefectOptions(imageArtifacts, categoryFilter, 'All'),
+    [categoryFilter]
+  );
+
+  const filteredSamples = useMemo(() => {
+    return imageArtifacts.filter((s) => {
+      if (categoryFilter !== 'all' && s.category !== categoryFilter) return false;
+      if (defectFilter !== 'all' && s.defect !== defectFilter) return false;
+      return true;
+    });
+  }, [categoryFilter, defectFilter]);
+
+  // State for active specimen selection
+  const [selectedSampleId, setSelectedSampleId] = useState<string>(
+    imageArtifacts[0]?.id || ''
+  );
+
+  const activeSample: ImageArtifact | undefined = useMemo(() => {
     return (
-      imageArtifacts.find((s) => s.id === selectedSampleId) ||
-      imageArtifacts[0] || {
-        id: 'capsule_crack_0000',
-        category: 'capsule',
-        defect: 'crack',
-        original: 'originals/capsule_crack_0000_original.png',
-        standard_ae: {
-          reconstruction: 'standard_ae/capsule_crack_0000_reconstruction.png',
-          error_map: 'standard_ae/capsule_crack_0000_error_map.png',
-        },
-        denoising_ae: {
-          reconstruction: 'denoising_ae/capsule_crack_0000_reconstruction.png',
-          error_map: 'denoising_ae/capsule_crack_0000_error_map.png',
-        },
-        originalUrl: '/assets/web_artifacts/originals/capsule_crack_0000_original.png',
-        standardAeReconstructionUrl: '/assets/web_artifacts/standard_ae/capsule_crack_0000_reconstruction.png',
-        standardAeErrorMapUrl: '/assets/web_artifacts/standard_ae/capsule_crack_0000_error_map.png',
-        denoisingAeReconstructionUrl: '/assets/web_artifacts/denoising_ae/capsule_crack_0000_reconstruction.png',
-        denoisingAeErrorMapUrl: '/assets/web_artifacts/denoising_ae/capsule_crack_0000_error_map.png',
-        score: 10334.73,
-        threshold: 9410.48,
-        decision: 'ANOMALY DETECTED',
-      }
+      filteredSamples.find((s) => s.id === selectedSampleId) ||
+      filteredSamples[0]
     );
-  }, [selectedSampleId]);
+  }, [selectedSampleId, filteredSamples]);
 
-  // Options for specimen picker
-  const sampleOptions = useMemo(() => {
-    return imageArtifacts.map((s) => ({
-      value: s.id,
-      label: `${s.id} (${s.defect.replace(/_/g, ' ')})`,
-    }));
-  }, []);
-
-  // Filter sample options by defect
-  const [defectFilter, setDefectFilter] = useState<string>('all');
   const filteredSampleOptions = useMemo(() => {
-    if (defectFilter === 'all') return sampleOptions;
-    return imageArtifacts
-      .filter((s) => s.defect === defectFilter)
-      .map((s) => ({
-        value: s.id,
-        label: `${s.id} (${s.defect})`,
-      }));
-  }, [defectFilter, sampleOptions]);
+    return filteredSamples.map((s) => ({
+      value: s.id,
+      label: `${formatCategoryLabel(s.category)} · ${formatDefectLabel(s.defect)} (${s.id})`,
+    }));
+  }, [filteredSamples]);
 
   // Real model performance metrics from metrics/model_results.json
   const activeMetrics = useMemo(() => {
@@ -84,13 +78,17 @@ export default function AutoencoderLabPage() {
     );
   }, [isDenoising]);
 
-  const activeReconstructionUrl = isDenoising
-    ? activeSample.denoisingAeReconstructionUrl
-    : activeSample.standardAeReconstructionUrl;
+  const activeReconstructionUrl = activeSample
+    ? isDenoising
+      ? activeSample.denoisingAeReconstructionUrl
+      : activeSample.standardAeReconstructionUrl
+    : '';
 
-  const activeErrorMapUrl = isDenoising
-    ? activeSample.denoisingAeErrorMapUrl
-    : activeSample.standardAeErrorMapUrl;
+  const activeErrorMapUrl = activeSample
+    ? isDenoising
+      ? activeSample.denoisingAeErrorMapUrl
+      : activeSample.standardAeErrorMapUrl
+    : '';
 
   return (
     <div className="space-y-12">
@@ -119,36 +117,54 @@ export default function AutoencoderLabPage() {
           />
 
           <ToggleGroup
+            label="Category"
+            value={categoryFilter}
+            onChange={(val) => {
+              setCategoryFilter(val);
+              setDefectFilter('all');
+              const firstMatch = imageArtifacts.find(
+                (s) => val === 'all' || s.category === val
+              );
+              setSelectedSampleId(firstMatch?.id || '');
+            }}
+            options={categoryOptions}
+          />
+
+          <ToggleGroup
             label="Defect Subtype"
             value={defectFilter}
             onChange={(val) => {
               setDefectFilter(val);
-              const firstMatch = imageArtifacts.find((s) => val === 'all' || s.defect === val);
-              if (firstMatch) setSelectedSampleId(firstMatch.id);
+              const firstMatch = imageArtifacts.find(
+                (s) =>
+                  (categoryFilter === 'all' || s.category === categoryFilter) &&
+                  (val === 'all' || s.defect === val)
+              );
+              setSelectedSampleId(firstMatch?.id || '');
             }}
-            options={[
-              { value: 'all', label: 'All' },
-              { value: 'crack', label: 'Crack' },
-              { value: 'poke', label: 'Poke' },
-              { value: 'scratch', label: 'Scratch' },
-            ]}
+            options={defectOptions}
           />
 
           <Select
             label="Select Specimen Artifact"
-            value={selectedSampleId}
+            value={activeSample?.id || ''}
             onChange={setSelectedSampleId}
             options={filteredSampleOptions}
-            className="min-w-[220px]"
+            className="min-w-[260px]"
           />
 
           <div className="text-xs font-mono text-[#68706C] sm:ml-auto self-end pb-1.5">
-            Specimen ID: <span className="text-[#202522] font-semibold">{activeSample.id}</span>
+            Specimen ID: <span className="text-[#202522] font-semibold">{activeSample?.id || 'None'}</span>
           </div>
         </div>
       </header>
 
       {/* ─── Primary 3-Panel Inspection Workspace ────────────── */}
+      {!activeSample ? (
+        <div className="rounded border border-[#E1E4E0] bg-[#F8F9F7] p-8 text-center text-sm text-[#68706C]">
+          No artifact available for this category.
+        </div>
+      ) : (
       <section className="space-y-4">
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-wider text-[#202522]">
@@ -237,6 +253,7 @@ export default function AutoencoderLabPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ─── Real Exported Performance Metrics ───────────────── */}
       <section className="border-t border-[#E1E4E0] pt-8 space-y-4">

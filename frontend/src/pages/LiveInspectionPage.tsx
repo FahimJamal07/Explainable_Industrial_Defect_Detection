@@ -19,12 +19,12 @@ import {
   type LiveInspectionResult,
 } from '../api/inspectionApi';
 import type { ModelId } from '../types';
-
-function formatDefectName(name: string): string {
-  return name
-    .replace(/_/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
-}
+import {
+  buildCategoryOptions,
+  buildDefectOptions,
+  formatCategoryLabel,
+  formatDefectLabel as formatDefectName,
+} from '../utils/artifactFilters';
 
 export default function LiveInspectionPage() {
   const navigate = useNavigate();
@@ -41,28 +41,41 @@ export default function LiveInspectionPage() {
   }, []);
 
   // ── DEMO MODE STATE ─────────────────────────────────────────
-  const [selectedSampleId, setSelectedSampleId] = useState<string>(
-    imageArtifacts[0]?.id || 'capsule_crack_0000'
-  );
+  const [demoCategoryFilter, setDemoCategoryFilter] = useState<string>('all');
   const [demoDefectFilter, setDemoDefectFilter] = useState<string>('all');
+  const [selectedSampleId, setSelectedSampleId] = useState<string>(
+    imageArtifacts[0]?.id || ''
+  );
+
+  const demoCategoryOptions = useMemo(
+    () => buildCategoryOptions(imageArtifacts, { allLabel: 'All', includeCounts: true }),
+    []
+  );
+
+  const demoDefectOptions = useMemo(
+    () => buildDefectOptions(imageArtifacts, demoCategoryFilter, 'All'),
+    [demoCategoryFilter]
+  );
 
   const demoFilteredSamples = useMemo(() => {
-    if (demoDefectFilter === 'all') return imageArtifacts;
-    return imageArtifacts.filter((s) => s.defect === demoDefectFilter);
-  }, [demoDefectFilter]);
+    return imageArtifacts.filter((s) => {
+      if (demoCategoryFilter !== 'all' && s.category !== demoCategoryFilter) return false;
+      if (demoDefectFilter !== 'all' && s.defect !== demoDefectFilter) return false;
+      return true;
+    });
+  }, [demoCategoryFilter, demoDefectFilter]);
 
-  const activeDemoSample: ImageArtifact = useMemo(() => {
+  const activeDemoSample: ImageArtifact | undefined = useMemo(() => {
     return (
-      imageArtifacts.find((s) => s.id === selectedSampleId) ||
-      demoFilteredSamples[0] ||
-      imageArtifacts[0]
+      demoFilteredSamples.find((s) => s.id === selectedSampleId) ||
+      demoFilteredSamples[0]
     );
   }, [selectedSampleId, demoFilteredSamples]);
 
   const demoSampleOptions = useMemo(() => {
     return demoFilteredSamples.map((s) => ({
       value: s.id,
-      label: `${s.id} (${formatDefectName(s.defect)})`,
+      label: `${formatCategoryLabel(s.category)} · ${formatDefectName(s.defect)} (${s.id})`,
     }));
   }, [demoFilteredSamples]);
 
@@ -179,35 +192,54 @@ export default function LiveInspectionPage() {
           <div className="flex flex-wrap items-center justify-between gap-4 rounded border border-[#E1E4E0] bg-[#F8F9F7] p-4">
             <div className="flex flex-wrap items-center gap-4">
               <ToggleGroup
+                label="Category"
+                value={demoCategoryFilter}
+                onChange={(val) => {
+                  setDemoCategoryFilter(val);
+                  setDemoDefectFilter('all');
+                  const first = imageArtifacts.find(
+                    (s) => val === 'all' || s.category === val
+                  );
+                  setSelectedSampleId(first?.id || '');
+                }}
+                options={demoCategoryOptions}
+              />
+
+              <ToggleGroup
                 label="Filter Defect"
                 value={demoDefectFilter}
                 onChange={(val) => {
                   setDemoDefectFilter(val);
-                  const first = imageArtifacts.find((s) => val === 'all' || s.defect === val);
-                  if (first) setSelectedSampleId(first.id);
+                  const first = imageArtifacts.find(
+                    (s) =>
+                      (demoCategoryFilter === 'all' || s.category === demoCategoryFilter) &&
+                      (val === 'all' || s.defect === val)
+                  );
+                  setSelectedSampleId(first?.id || '');
                 }}
-                options={[
-                  { value: 'all', label: 'All (60)' },
-                  { value: 'crack', label: 'Crack' },
-                  { value: 'poke', label: 'Poke' },
-                  { value: 'scratch', label: 'Scratch' },
-                ]}
+                options={demoDefectOptions}
               />
 
               <Select
                 label="Select MVTec Sample"
-                value={selectedSampleId}
+                value={activeDemoSample?.id || ''}
                 onChange={setSelectedSampleId}
                 options={demoSampleOptions}
-                className="min-w-[240px]"
+                className="min-w-[260px]"
               />
             </div>
 
             <div className="font-mono text-xs text-[#68706C]">
-              Artifact ID: <strong className="text-[#202522]">{activeDemoSample.id}</strong>
+              Artifact ID: <strong className="text-[#202522]">{activeDemoSample?.id || 'None'}</strong>
             </div>
           </div>
 
+          {!activeDemoSample ? (
+            <div className="rounded border border-[#E1E4E0] bg-[#F8F9F7] p-8 text-center text-sm text-[#68706C]">
+              No artifact available for this category.
+            </div>
+          ) : (
+          <>
           {/* AUTOENCODER DEMO DISPLAY (Requirement 22: Input, Recon, Error Map, Score, Threshold, Decision) */}
           {!isResNet && (
             <div className="space-y-6">
@@ -300,7 +332,9 @@ export default function LiveInspectionPage() {
                   <div className="font-semibold text-base text-[#202522] capitalize">
                     {activeDemoSample.defect.replace(/_/g, ' ')}
                   </div>
-                  <span className="text-[10px] text-[#68706C]">MVTec AD Capsule</span>
+                  <span className="text-[10px] text-[#68706C]">
+                    MVTec AD {formatCategoryLabel(activeDemoSample.category)}
+                  </span>
                 </div>
 
                 <div
@@ -402,6 +436,8 @@ export default function LiveInspectionPage() {
                 </div>
               </div>
             </div>
+          )}
+          </>
           )}
         </section>
       )}

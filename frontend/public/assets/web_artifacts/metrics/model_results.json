@@ -5,19 +5,19 @@
     "Image Precision":0.975,
     "Image Recall":0.1471698113,
     "Image F1":0.2557377049,
-    "Pixel AUROC":0.681233727,
+    "Pixel AUROC":0.6829028345,
     "Pixel IoU":0.017496509,
     "Pixel Dice":0.0309048354
   },
   {
     "Model":"Denoising AE",
-    "Image AUROC":0.5150072569,
+    "Image AUROC":0.5179680697,
     "Image Precision":0.9696969697,
     "Image Recall":0.120754717,
     "Image F1":0.2147651007,
-    "Pixel AUROC":0.6638998212,
-    "Pixel IoU":0.0183936266,
-    "Pixel Dice":0.0327776046
+    "Pixel AUROC":0.6633238756,
+    "Pixel IoU":0.0185343615,
+    "Pixel Dice":0.0329841475
   },
   {
     "Model":"ResNet-18 + Mahalanobis",

@@ -24,47 +24,55 @@ import {
   type ImageArtifact,
 } from '../data/artifactRegistry';
 import { rocCurveData, prCurveData, scoreDistributions } from '../data/thresholds';
-
-function formatDefectName(name: string): string {
-  return name
-    .replace(/_/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
-}
+import {
+  buildCategoryOptions,
+  buildDefectOptions,
+  formatCategoryLabel,
+  formatDefectLabel as formatDefectName,
+} from '../utils/artifactFilters';
 
 export default function ResNetLabPage() {
   const navigate = useNavigate();
   const { selectedPercentile, setSelectedPercentile } = useAppContext();
 
-  // Active specimen for interactive feature-space inspection
+  // Category & defect filters derived dynamically from artifact metadata
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [defectFilter, setDefectFilter] = useState<string>('all');
   const [selectedSampleId, setSelectedSampleId] = useState<string>(
-    imageArtifacts[0]?.id || 'capsule_crack_0000'
+    imageArtifacts[0]?.id || ''
   );
 
-  const activeSample: ImageArtifact = useMemo(() => {
+  const categoryOptions = useMemo(
+    () => buildCategoryOptions(imageArtifacts, { allLabel: 'All', includeCounts: true }),
+    []
+  );
+
+  const defectOptions = useMemo(
+    () => buildDefectOptions(imageArtifacts, categoryFilter, 'All'),
+    [categoryFilter]
+  );
+
+  const filteredSamples = useMemo(() => {
+    return imageArtifacts.filter((s) => {
+      if (categoryFilter !== 'all' && s.category !== categoryFilter) return false;
+      if (defectFilter !== 'all' && s.defect !== defectFilter) return false;
+      return true;
+    });
+  }, [categoryFilter, defectFilter]);
+
+  const activeSample: ImageArtifact | undefined = useMemo(() => {
     return (
-      imageArtifacts.find((s) => s.id === selectedSampleId) ||
-      imageArtifacts[0]
+      filteredSamples.find((s) => s.id === selectedSampleId) ||
+      filteredSamples[0]
     );
-  }, [selectedSampleId]);
+  }, [selectedSampleId, filteredSamples]);
 
-  const sampleOptions = useMemo(() => {
-    return imageArtifacts.map((s) => ({
-      value: s.id,
-      label: `${s.id} — ${formatDefectName(s.defect)}`,
-    }));
-  }, []);
-
-  // Filter sample options by defect
-  const [defectFilter, setDefectFilter] = useState<string>('all');
   const filteredSampleOptions = useMemo(() => {
-    if (defectFilter === 'all') return sampleOptions;
-    return imageArtifacts
-      .filter((s) => s.defect === defectFilter)
-      .map((s) => ({
-        value: s.id,
-        label: `${s.id} (${s.defect})`,
-      }));
-  }, [defectFilter, sampleOptions]);
+    return filteredSamples.map((s) => ({
+      value: s.id,
+      label: `${formatCategoryLabel(s.category)} · ${formatDefectName(s.defect)} (${s.id})`,
+    }));
+  }, [filteredSamples]);
 
   // Operating threshold analysis from metrics/threshold_results.json
   const currentThreshold = useMemo(() => {
@@ -75,7 +83,7 @@ export default function ResNetLabPage() {
   }, [selectedPercentile]);
 
   const activeThresholdValue = currentThreshold.thresholdValue; // e.g. 9410.48
-  const activeScore = activeSample.score; // e.g. 10334.73 for crack
+  const activeScore = activeSample?.score ?? 0;
   const isAnomalous = activeScore >= activeThresholdValue;
   const decisionText = isAnomalous ? 'ANOMALOUS' : 'NORMAL';
 
@@ -164,33 +172,50 @@ export default function ResNetLabPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <ToggleGroup
+              label="Category"
+              value={categoryFilter}
+              onChange={(val) => {
+                setCategoryFilter(val);
+                setDefectFilter('all');
+                const first = imageArtifacts.find(
+                  (s) => val === 'all' || s.category === val
+                );
+                setSelectedSampleId(first?.id || '');
+              }}
+              options={categoryOptions}
+            />
             <ToggleGroup
               label="Defect"
               value={defectFilter}
               onChange={(val) => {
                 setDefectFilter(val);
-                const first = imageArtifacts.find((s) => val === 'all' || s.defect === val);
-                if (first) setSelectedSampleId(first.id);
+                const first = imageArtifacts.find(
+                  (s) =>
+                    (categoryFilter === 'all' || s.category === categoryFilter) &&
+                    (val === 'all' || s.defect === val)
+                );
+                setSelectedSampleId(first?.id || '');
               }}
-              options={[
-                { value: 'all', label: 'All' },
-                { value: 'crack', label: 'Crack' },
-                { value: 'poke', label: 'Poke' },
-                { value: 'scratch', label: 'Scratch' },
-              ]}
+              options={defectOptions}
             />
             <Select
               label="Specimen"
-              value={selectedSampleId}
+              value={activeSample?.id || ''}
               onChange={setSelectedSampleId}
               options={filteredSampleOptions}
-              className="min-w-[240px]"
+              className="min-w-[260px]"
             />
           </div>
         </div>
 
         {/* Requirement 16 Layout: Real MVTec input + Feature space telemetry (NO RECONSTRUCTION) */}
+        {!activeSample ? (
+          <div className="rounded border border-[#E1E4E0] bg-[#F8F9F7] p-8 text-center text-sm text-[#68706C]">
+            No artifact available for this category.
+          </div>
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start rounded border border-[#E1E4E0] bg-white p-6">
           {/* Left: Real MVTec Image (5 cols) */}
           <div className="lg:col-span-5 space-y-3">
@@ -287,6 +312,7 @@ export default function ResNetLabPage() {
             </div>
           </div>
         </div>
+        )}
       </section>
 
       {/* ─── Mahalanobis Score Distribution Chart ────────────── */}

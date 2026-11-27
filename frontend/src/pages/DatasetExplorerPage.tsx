@@ -6,13 +6,11 @@ import ImagePanel from '../components/ui/ImagePanel';
 import { ToggleGroup } from '../components/ui/Controls';
 import { imageArtifacts, type ImageArtifact } from '../data/artifactRegistry';
 import { useAppContext } from '../context/AppContext';
-
-function formatDefectName(name: string): string {
-  if (name === 'good' || name === 'nominal') return 'Nominal';
-  return name
-    .replace(/_/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
-}
+import {
+  buildCategoryOptions,
+  buildDefectOptions,
+  formatDefectLabel as formatDefectName,
+} from '../utils/artifactFilters';
 
 export default function DatasetExplorerPage() {
   const navigate = useNavigate();
@@ -22,14 +20,16 @@ export default function DatasetExplorerPage() {
   const [defectFilter, setDefectFilter] = useState<string>('all');
   const [activeSample, setActiveSample] = useState<ImageArtifact | null>(null);
 
-  // Available defect options derived directly from the real artifacts
-  const defectOptions = useMemo(() => {
-    const defects = Array.from(new Set(imageArtifacts.map((s) => s.defect)));
-    return [
-      { value: 'all', label: 'All Defects' },
-      ...defects.map((d) => ({ value: d, label: formatDefectName(d) })),
-    ];
-  }, []);
+  const categoryOptions = useMemo(
+    () => buildCategoryOptions(imageArtifacts, { allLabel: 'All', includeCounts: true }),
+    []
+  );
+
+  // Available defect options derived directly from the real artifacts for the active category
+  const defectOptions = useMemo(
+    () => buildDefectOptions(imageArtifacts, selectedCategory, 'All Defects'),
+    [selectedCategory]
+  );
 
   const filteredSamples = useMemo(() => {
     return imageArtifacts.filter((sample) => {
@@ -76,10 +76,7 @@ export default function DatasetExplorerPage() {
               setLocalCategory(val);
               setDefectFilter('all');
             }}
-            options={[
-              { value: 'all', label: 'All Categories' },
-              { value: 'capsule', label: 'Capsule (60 items)' },
-            ]}
+            options={categoryOptions}
           />
 
           <ToggleGroup

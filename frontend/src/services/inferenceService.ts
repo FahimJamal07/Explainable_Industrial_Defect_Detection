@@ -121,10 +121,26 @@ export const inferenceService = {
     }
 
     // 2. Demo Mode using real project precomputed artifacts
+    const categoryPool = request.category
+      ? imageArtifacts.filter((s) => s.category === request.category)
+      : imageArtifacts;
+
+    if (categoryPool.length === 0) {
+      throw new Error(`No artifact available for category "${request.category}".`);
+    }
+
     const sample =
-      (request.sampleId && imageArtifacts.find((s) => s.id === request.sampleId)) ||
-      imageArtifacts.find((s) => s.defect === request.defectType) ||
-      imageArtifacts[0];
+      (request.sampleId && categoryPool.find((s) => s.id === request.sampleId)) ||
+      (request.defectType && categoryPool.find((s) => s.defect === request.defectType)) ||
+      (!request.sampleId && !request.defectType ? categoryPool[0] : undefined);
+
+    if (!sample) {
+      throw new Error(
+        `No artifact available for category "${request.category || 'all'}"` +
+          (request.defectType ? ` and defect "${request.defectType}"` : '') +
+          '.'
+      );
+    }
 
     const defInfo = defectResultsArtifacts.find(
       (d) => d.category === sample.category && d.defect === sample.defect

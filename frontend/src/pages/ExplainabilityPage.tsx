@@ -7,37 +7,52 @@ import {
   qualitativeExamples,
   type QualitativeExample,
 } from '../data/artifactRegistry';
+import {
+  buildCategoryOptions,
+  buildDefectOptions,
+} from '../utils/artifactFilters';
 
 export default function ExplainabilityPage() {
   const navigate = useNavigate();
 
   const [activeModel, setActiveModel] = useState<'autoencoder' | 'resnet'>('autoencoder');
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [caseFilter, setCaseFilter] = useState<string>('all');
   const [defectFilter, setDefectFilter] = useState<string>('all');
   const [activeView, setActiveView] = useState<'original' | 'reconstruction' | 'error'>('original');
 
+  const categoryOptions = useMemo(
+    () => buildCategoryOptions(qualitativeExamples, { allLabel: 'All', includeCounts: true }),
+    []
+  );
+
+  const defectOptions = useMemo(
+    () => buildDefectOptions(qualitativeExamples, categoryFilter, 'All'),
+    [categoryFilter]
+  );
+
   const filtered = useMemo(() => {
     return qualitativeExamples.filter((e) => {
+      if (categoryFilter !== 'all' && e.category !== categoryFilter) return false;
       if (caseFilter !== 'all' && e.caseType !== caseFilter) return false;
       if (defectFilter !== 'all' && e.defect !== defectFilter) return false;
       return true;
     });
-  }, [caseFilter, defectFilter]);
+  }, [categoryFilter, caseFilter, defectFilter]);
 
   const [selectedExampleId, setSelectedExampleId] = useState<string>(
-    qualitativeExamples[0]?.id || 'capsule_crack_0000'
+    qualitativeExamples[0]?.id || ''
   );
 
-  const selectedExample: QualitativeExample = useMemo(() => {
+  const selectedExample: QualitativeExample | undefined = useMemo(() => {
     return (
       filtered.find((e) => e.id === selectedExampleId) ||
-      filtered[0] ||
-      qualitativeExamples[0]
+      filtered[0]
     );
   }, [selectedExampleId, filtered]);
 
   const selectedIndex = useMemo(
-    () => (selectedExample ? filtered.findIndex((e) => e.id === selectedExample.id) : 0),
+    () => (selectedExample ? filtered.findIndex((e) => e.id === selectedExample.id) : -1),
     [selectedExample, filtered]
   );
 
@@ -49,7 +64,7 @@ export default function ExplainabilityPage() {
     if (selectedIndex < filtered.length - 1) setSelectedExampleId(filtered[selectedIndex + 1].id);
   };
 
-  const isAnomalous = selectedExample.score >= selectedExample.threshold;
+  const isAnomalous = selectedExample ? selectedExample.score >= selectedExample.threshold : false;
 
   return (
     <div className="space-y-12">
@@ -78,6 +93,16 @@ export default function ExplainabilityPage() {
           />
 
           <ToggleGroup
+            label="Category"
+            value={categoryFilter}
+            onChange={(val) => {
+              setCategoryFilter(val);
+              setDefectFilter('all');
+            }}
+            options={categoryOptions}
+          />
+
+          <ToggleGroup
             label="Case Disposition"
             value={caseFilter}
             onChange={setCaseFilter}
@@ -92,21 +117,21 @@ export default function ExplainabilityPage() {
             label="Defect Subtype"
             value={defectFilter}
             onChange={setDefectFilter}
-            options={[
-              { value: 'all', label: 'All' },
-              { value: 'crack', label: 'Crack' },
-              { value: 'poke', label: 'Poke' },
-              { value: 'scratch', label: 'Scratch' },
-            ]}
+            options={defectOptions}
           />
 
           <div className="text-xs font-mono text-[#68706C] sm:ml-auto self-end pb-1.5">
-            Case {selectedIndex + 1} of {filtered.length}
+            {filtered.length > 0 ? `Case ${selectedIndex + 1} of ${filtered.length}` : '0 cases'}
           </div>
         </div>
       </header>
 
       {/* ─── Main Explainability Layout (Requirement 17) ────── */}
+      {!selectedExample ? (
+        <div className="rounded border border-[#E1E4E0] bg-[#F8F9F7] p-8 text-center text-sm text-[#68706C]">
+          No artifact available for this category and filter combination.
+        </div>
+      ) : (
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Image Inspection Channel (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
@@ -289,15 +314,14 @@ export default function ExplainabilityPage() {
             <Info className="h-4 w-4 text-[#287C82] shrink-0 mt-0.5" />
             <span>
               <strong>Engineering Takeaway: </strong>
-              {selectedExample.defect === 'crack'
-                ? 'High localized discontinuity creates both sharp autoencoder error peaks and major Layer 4 feature drift.'
-                : selectedExample.defect === 'poke'
-                ? 'Indentation defects alter global geometry moderately, but autoencoders smooth out the puncture depression.'
-                : 'Fine low-contrast surface scratches demonstrate the known limitation of deep feature pooling (Layer 4 GAP) and pixel MSE.'}
+              {selectedExample.caseType === 'true_positive'
+                ? 'High localized structural or geometric discontinuity creates strong Layer 4 feature drift above the calibrated 97.5% threshold.'
+                : 'Low-contrast or subtle surface flaws demonstrate the known limitation of global feature pooling (Layer 4 GAP) and pixel MSE.'}
             </span>
           </div>
         </div>
       </section>
+      )}
 
       {/* ─── Bottom Navigation Link ──────────────────────────── */}
       <div className="border-t border-[#E1E4E0] pt-8 flex items-center justify-between">
