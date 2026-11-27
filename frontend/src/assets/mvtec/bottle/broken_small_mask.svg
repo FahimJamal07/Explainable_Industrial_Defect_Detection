@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+      <rect width="256" height="256" fill="#000000" />
+      <circle cx="152" cy="160" r="14" fill="#ffffff" filter="url(#heatGlow)" />
+                   <path d="M 144 154 L 160 166 M 158 152 L 146 168" stroke="#ffffff" stroke-width="4" />
+    </svg>

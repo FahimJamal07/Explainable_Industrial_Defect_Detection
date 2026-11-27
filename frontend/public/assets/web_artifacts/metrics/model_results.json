@@ -1,0 +1,32 @@
+[
+  {
+    "Model":"Standard AE",
+    "Image AUROC":0.5163425254,
+    "Image Precision":0.975,
+    "Image Recall":0.1471698113,
+    "Image F1":0.2557377049,
+    "Pixel AUROC":0.681233727,
+    "Pixel IoU":0.017496509,
+    "Pixel Dice":0.0309048354
+  },
+  {
+    "Model":"Denoising AE",
+    "Image AUROC":0.5150072569,
+    "Image Precision":0.9696969697,
+    "Image Recall":0.120754717,
+    "Image F1":0.2147651007,
+    "Pixel AUROC":0.6638998212,
+    "Pixel IoU":0.0183936266,
+    "Pixel Dice":0.0327776046
+  },
+  {
+    "Model":"ResNet-18 + Mahalanobis",
+    "Image AUROC":0.8352394775,
+    "Image Precision":0.95625,
+    "Image Recall":0.5773584906,
+    "Image F1":0.72,
+    "Pixel AUROC":null,
+    "Pixel IoU":null,
+    "Pixel Dice":null
+  }
+]

@@ -1,0 +1,842 @@
+[
+  {
+    "id": "capsule_crack_0000",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0000_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0000_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0000_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0000_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0000_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0001",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0001_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0001_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0001_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0001_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0001_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0002",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0002_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0002_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0002_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0002_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0002_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0003",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0003_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0003_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0003_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0003_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0003_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0004",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0004_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0004_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0004_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0004_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0004_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0005",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0005_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0005_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0005_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0005_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0005_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0006",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0006_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0006_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0006_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0006_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0006_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0007",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0007_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0007_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0007_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0007_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0007_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0008",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0008_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0008_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0008_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0008_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0008_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0009",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0009_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0009_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0009_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0009_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0009_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0010",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0010_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0010_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0010_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0010_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0010_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0011",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0011_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0011_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0011_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0011_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0011_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0012",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0012_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0012_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0012_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0012_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0012_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0013",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0013_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0013_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0013_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0013_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0013_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0014",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0014_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0014_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0014_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0014_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0014_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0015",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0015_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0015_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0015_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0015_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0015_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0016",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0016_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0016_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0016_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0016_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0016_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0017",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0017_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0017_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0017_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0017_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0017_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0018",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0018_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0018_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0018_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0018_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0018_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0019",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0019_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0019_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0019_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0019_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0019_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0020",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0020_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0020_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0020_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0020_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0020_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0021",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0021_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0021_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0021_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0021_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0021_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_crack_0022",
+    "category": "capsule",
+    "defect": "crack",
+    "original": "originals/capsule_crack_0022_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_crack_0022_reconstruction.png",
+      "errorMap": "standard_ae/capsule_crack_0022_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_crack_0022_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_crack_0022_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0023",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0023_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0023_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0023_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0023_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0023_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0024",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0024_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0024_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0024_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0024_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0024_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0025",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0025_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0025_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0025_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0025_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0025_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0026",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0026_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0026_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0026_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0026_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0026_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0027",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0027_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0027_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0027_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0027_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0027_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0028",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0028_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0028_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0028_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0028_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0028_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0029",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0029_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0029_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0029_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0029_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0029_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0030",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0030_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0030_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0030_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0030_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0030_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0031",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0031_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0031_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0031_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0031_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0031_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0032",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0032_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0032_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0032_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0032_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0032_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0033",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0033_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0033_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0033_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0033_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0033_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0034",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0034_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0034_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0034_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0034_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0034_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0035",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0035_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0035_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0035_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0035_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0035_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0036",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0036_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0036_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0036_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0036_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0036_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0037",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0037_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0037_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0037_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0037_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0037_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0038",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0038_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0038_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0038_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0038_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0038_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0039",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0039_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0039_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0039_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0039_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0039_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0040",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0040_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0040_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0040_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0040_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0040_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0041",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0041_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0041_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0041_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0041_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0041_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0042",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0042_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0042_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0042_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0042_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0042_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0043",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0043_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0043_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0043_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0043_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0043_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0044",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0044_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0044_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0044_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0044_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0044_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_scratch_0045",
+    "category": "capsule",
+    "defect": "scratch",
+    "original": "originals/capsule_scratch_0045_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_scratch_0045_reconstruction.png",
+      "errorMap": "standard_ae/capsule_scratch_0045_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_scratch_0045_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_scratch_0045_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0046",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0046_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0046_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0046_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0046_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0046_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0047",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0047_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0047_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0047_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0047_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0047_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0048",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0048_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0048_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0048_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0048_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0048_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0049",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0049_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0049_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0049_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0049_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0049_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0050",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0050_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0050_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0050_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0050_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0050_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0051",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0051_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0051_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0051_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0051_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0051_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0052",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0052_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0052_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0052_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0052_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0052_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0053",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0053_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0053_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0053_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0053_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0053_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0054",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0054_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0054_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0054_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0054_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0054_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0055",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0055_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0055_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0055_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0055_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0055_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0056",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0056_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0056_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0056_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0056_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0056_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0057",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0057_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0057_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0057_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0057_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0057_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0058",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0058_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0058_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0058_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0058_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0058_error_map.png"
+    }
+  },
+  {
+    "id": "capsule_poke_0059",
+    "category": "capsule",
+    "defect": "poke",
+    "original": "originals/capsule_poke_0059_original.png",
+    "standardAutoencoder": {
+      "reconstruction": "standard_ae/capsule_poke_0059_reconstruction.png",
+      "errorMap": "standard_ae/capsule_poke_0059_error_map.png"
+    },
+    "denoisingAutoencoder": {
+      "reconstruction": "denoising_ae/capsule_poke_0059_reconstruction.png",
+      "errorMap": "denoising_ae/capsule_poke_0059_error_map.png"
+    }
+  }
+]

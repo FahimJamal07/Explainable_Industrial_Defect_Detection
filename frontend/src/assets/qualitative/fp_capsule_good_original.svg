@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <!-- Background filter and gradients -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#1e293b" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.9" />
+    </radialGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.3" />
+      <stop offset="25%" stop-color="#38bdf8" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.95" />
+      <stop offset="75%" stop-color="#0284c7" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.4" />
+    </linearGradient>
+    <linearGradient id="glassReconGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.25" />
+      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.75" />
+      <stop offset="70%" stop-color="#0284c7" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.3" />
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" />
+      <stop offset="30%" stop-color="#94a3b8" />
+      <stop offset="50%" stop-color="#f8fafc" />
+      <stop offset="70%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+    <linearGradient id="capsuleCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0e7490" />
+      <stop offset="35%" stop-color="#22d3ee" />
+      <stop offset="60%" stop-color="#a5f3fc" />
+      <stop offset="85%" stop-color="#0891b2" />
+      <stop offset="100%" stop-color="#155e75" />
+    </linearGradient>
+    <linearGradient id="capsuleWhite" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="35%" stop-color="#f1f5f9" />
+      <stop offset="60%" stop-color="#ffffff" />
+      <stop offset="85%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+    <filter id="aeBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.8" />
+    </filter>
+    <filter id="heatGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="256" height="256" fill="#0f172a" />
+  <rect width="256" height="256" fill="url(#vignette)" />
+  
+    <g >
+      <!-- Ground shadow -->
+      <ellipse cx="128" cy="216" rx="48" ry="10" fill="#020617" opacity="0.75" />
+      
+      <!-- Upper Cyan Half -->
+      <path d="M 88 128 L 88 96 C 88 74 106 56 128 56 C 150 56 168 74 168 96 L 168 128 Z" fill="url(#capsuleCyan)" stroke="#0891b2" stroke-width="1" />
+      
+      <!-- Lower White Half -->
+      <path d="M 88 128 L 88 160 C 88 182 106 200 128 200 C 150 200 168 182 168 160 L 168 128 Z" fill="url(#capsuleWhite)" stroke="#94a3b8" stroke-width="1" />
+      
+      <!-- Join Band -->
+      <rect x="86" y="124" width="84" height="8" rx="2" fill="#0891b2" opacity="0.85" />
+      
+      <!-- Specular Reflection -->
+      <path d="M 102 70 Q 102 128 102 186" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+      
+      <!-- Nominal Logo print on white half if good -->
+      <text x="128" y="156" fill="#475569" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle" letter-spacing="2">MV-500</text>
+      
+      
+    </g>
+  
+</svg>

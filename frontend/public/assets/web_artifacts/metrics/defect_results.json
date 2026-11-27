@@ -1,0 +1,110 @@
+[
+  {
+    "Category":"bottle",
+    "Defect":"broken_large",
+    "N Defect":20,
+    "N Good":20,
+    "AUROC":1.0,
+    "Mean Defect Score":32144.9550670659,
+    "Mean Good Score":1883.2614259397
+  },
+  {
+    "Category":"bottle",
+    "Defect":"broken_small",
+    "N Defect":22,
+    "N Good":20,
+    "AUROC":0.9977272727,
+    "Mean Defect Score":11997.4685939148,
+    "Mean Good Score":1883.2614259397
+  },
+  {
+    "Category":"bottle",
+    "Defect":"contamination",
+    "N Defect":21,
+    "N Good":20,
+    "AUROC":0.9904761905,
+    "Mean Defect Score":27294.989093644,
+    "Mean Good Score":1883.2614259397
+  },
+  {
+    "Category":"capsule",
+    "Defect":"squeeze",
+    "N Defect":20,
+    "N Good":23,
+    "AUROC":0.9804347826,
+    "Mean Defect Score":18130.8970812609,
+    "Mean Good Score":2283.8173284635
+  },
+  {
+    "Category":"capsule",
+    "Defect":"crack",
+    "N Defect":23,
+    "N Good":23,
+    "AUROC":0.8695652174,
+    "Mean Defect Score":10334.7277287548,
+    "Mean Good Score":2283.8173284635
+  },
+  {
+    "Category":"capsule",
+    "Defect":"poke",
+    "N Defect":21,
+    "N Good":23,
+    "AUROC":0.8488612836,
+    "Mean Defect Score":7728.3724720456,
+    "Mean Good Score":2283.8173284635
+  },
+  {
+    "Category":"capsule",
+    "Defect":"scratch",
+    "N Defect":23,
+    "N Good":23,
+    "AUROC":0.8109640832,
+    "Mean Defect Score":3667.8683992588,
+    "Mean Good Score":2283.8173284635
+  },
+  {
+    "Category":"capsule",
+    "Defect":"faulty_imprint",
+    "N Defect":22,
+    "N Good":23,
+    "AUROC":0.756916996,
+    "Mean Defect Score":4671.6406638295,
+    "Mean Good Score":2283.8173284635
+  },
+  {
+    "Category":"metal_nut",
+    "Defect":"flip",
+    "N Defect":23,
+    "N Good":22,
+    "AUROC":1.0,
+    "Mean Defect Score":56882.2114939682,
+    "Mean Good Score":8690.8647460482
+  },
+  {
+    "Category":"metal_nut",
+    "Defect":"scratch",
+    "N Defect":23,
+    "N Good":22,
+    "AUROC":0.95256917,
+    "Mean Defect Score":20860.3588039636,
+    "Mean Good Score":8690.8647460482
+  },
+  {
+    "Category":"metal_nut",
+    "Defect":"color",
+    "N Defect":22,
+    "N Good":22,
+    "AUROC":0.8595041322,
+    "Mean Defect Score":13231.4931785688,
+    "Mean Good Score":8690.8647460482
+  },
+  {
+    "Category":"metal_nut",
+    "Defect":"bent",
+    "N Defect":25,
+    "N Good":22,
+    "AUROC":0.8472727273,
+    "Mean Defect Score":12836.7281634221,
+    "Mean Good Score":8690.8647460482
+  }
+]

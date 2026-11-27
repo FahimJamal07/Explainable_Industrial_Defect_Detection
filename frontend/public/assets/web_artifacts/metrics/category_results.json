@@ -1,0 +1,29 @@
+[
+  {
+    "Category":"bottle",
+    "N":83,
+    "Normal":20,
+    "Defect":63,
+    "AUROC":0.996031746,
+    "Mean Normal Score":1883.2614259397,
+    "Mean Defect Score":23492.6695456185
+  },
+  {
+    "Category":"capsule",
+    "N":132,
+    "Normal":23,
+    "Defect":109,
+    "AUROC":0.8508177104,
+    "Mean Normal Score":2283.8173284635,
+    "Mean Defect Score":8713.2987989609
+  },
+  {
+    "Category":"metal_nut",
+    "N":115,
+    "Normal":22,
+    "Defect":93,
+    "AUROC":0.9139784946,
+    "Mean Normal Score":8690.8647460482,
+    "Mean Defect Score":25807.4211921129
+  }
+]

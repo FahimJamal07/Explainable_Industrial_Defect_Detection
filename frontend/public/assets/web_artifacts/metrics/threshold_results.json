@@ -1,0 +1,38 @@
+[
+  {
+    "Threshold":"Val 95%",
+    "Threshold Value":8410.8415111516,
+    "Precision":0.9542857143,
+    "Recall":0.6301886792,
+    "F1":0.7590909091,
+    "Specificity":0.8769230769,
+    "TP":167,
+    "FP":8,
+    "TN":57,
+    "FN":98
+  },
+  {
+    "Threshold":"Val 97.5%",
+    "Threshold Value":9410.4764996887,
+    "Precision":0.95625,
+    "Recall":0.5773584906,
+    "F1":0.72,
+    "Specificity":0.8923076923,
+    "TP":153,
+    "FP":7,
+    "TN":58,
+    "FN":112
+  },
+  {
+    "Threshold":"Val 99%",
+    "Threshold Value":12216.3674511031,
+    "Precision":0.9920634921,
+    "Recall":0.4716981132,
+    "F1":0.6393861893,
+    "Specificity":0.9846153846,
+    "TP":125,
+    "FP":1,
+    "TN":64,
+    "FN":140
+  }
+]

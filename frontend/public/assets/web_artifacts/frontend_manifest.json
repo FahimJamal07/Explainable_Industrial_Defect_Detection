@@ -1,0 +1,49 @@
+{
+  "project": {
+    "name": "Explainable Industrial Defect Detection",
+    "dataset": "MVTec AD",
+    "categories": [
+      "bottle",
+      "capsule",
+      "metal_nut"
+    ]
+  },
+  "models": [
+    {
+      "id": "standard-ae",
+      "name": "Standard Autoencoder",
+      "type": "reconstruction"
+    },
+    {
+      "id": "denoising-ae",
+      "name": "Denoising Autoencoder",
+      "type": "reconstruction"
+    },
+    {
+      "id": "resnet-mahalanobis",
+      "name": "ResNet-18 + Mahalanobis",
+      "type": "feature-space"
+    }
+  ],
+  "artifacts": {
+    "images": "image_artifacts.json",
+    "qualitative": "qualitative_examples.json"
+  },
+  "metrics": {
+    "modelResults": "metrics/model_results.json",
+    "categoryResults": "metrics/category_results.json",
+    "defectResults": "metrics/defect_results.json",
+    "thresholdResults": "metrics/threshold_results.json"
+  },
+  "inference": {
+    "autoencoder": {
+      "reconstruction": true,
+      "errorMap": true
+    },
+    "resnet": {
+      "featureVector": true,
+      "mahalanobisScore": true,
+      "reconstruction": false
+    }
+  }
+}
